@@ -2,7 +2,7 @@
 	"name": "skore-bob-setup",
 	"displayName": "Skore Agent",
 	"description": "Get the Skore Agent capabilities combined with the power of Bob.",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"publisher": "probabl",
 	"license": "MIT",
 	"repository": {
