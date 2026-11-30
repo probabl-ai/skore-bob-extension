@@ -13,14 +13,28 @@ runs:
         node-version: 24
         package-manager-cache: false
 
-    # The whole node_modules, so a run with an unchanged lockfile skips npm ci. The
+    # The lockfile without the extension's own version, so a release bump keeps the
+    # cache: the tag run starts before main's run for that commit has saved anything.
+    - name: Hash dependencies
+      id: deps
+      shell: bash
+      run: |
+        hash=$(node -e '
+          const lock = require("./package-lock.json");
+          delete lock.version;
+          delete lock.packages[""].version;
+          console.log(require("crypto").createHash("sha256").update(JSON.stringify(lock)).digest("hex"));
+        ')
+        echo "hash=$hash" >> "$GITHUB_OUTPUT"
+
+    # The whole node_modules, so a run with unchanged dependencies skips npm ci. The
     # key holds the exact Node version the install ran against.
     - name: Restore node_modules
       id: node-modules
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: node_modules
-        key: node-modules-${{ runner.os }}-${{ runner.arch }}-node-${{ steps.node.outputs.node-version }}-${{ hashFiles('package-lock.json') }}
+        key: node-modules-${{ runner.os }}-${{ runner.arch }}-node-${{ steps.node.outputs.node-version }}-${{ steps.deps.outputs.hash }}
 
     # --ignore-scripts: the only install script is @vscode/vsce-sign's, which
     # Marketplace signing needs and packaging does not. npm waits 5 minutes on a
