@@ -42,7 +42,9 @@ To change the URL or run the install by hand, use **Skore: Install MCP server an
 
 ```sh
 npm ci
+npm test
 npx @vscode/vsce package
 ```
 
-This writes `skore-bob-setup-<version>.vsix`.
+This writes `skore-bob-setup-<version>.vsix`. The tests stub Bob's API and never touch your
+real `~/.bob`. To test a built package, unzip it and run `node test/extension.test.js <dir>/extension`.
