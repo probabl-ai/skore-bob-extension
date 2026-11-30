@@ -15,7 +15,8 @@
 	},
 	"main": "./extension.js",
 	"scripts": {
-		"test": "node test/extension.test.js"
+		"test": "node test/extension.test.js",
+		"package": "vsce package"
 	},
 	"activationEvents": [
 		"onStartupFinished"
@@ -58,5 +59,8 @@
 	},
 	"dependencies": {
 		"yaml": "^2.5.0"
+	},
+	"devDependencies": {
+		"@vscode/vsce": "4.1.1"
 	}
 }

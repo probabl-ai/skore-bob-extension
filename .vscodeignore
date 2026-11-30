@@ -3,4 +3,5 @@
 package-lock.json
 *.vsix
 test/**
+.github/**
 node_modules/yaml/browser/**

@@ -43,8 +43,20 @@ To change the URL or run the install by hand, use **Skore: Install MCP server an
 ```sh
 npm ci
 npm test
-npx @vscode/vsce package
+npm run package
 ```
 
 This writes `skore-bob-setup-<version>.vsix`. The tests stub Bob's API and never touch your
 real `~/.bob`. To test a built package, unzip it and run `node test/extension.test.js <dir>/extension`.
+
+## Release
+
+Bump `version` in `package.json`, commit, then push a matching tag:
+
+```sh
+git tag v1.0.1
+git push origin main v1.0.1
+```
+
+The `release` workflow tests and packages the extension, then publishes the GitHub release
+with the `.vsix`. It fails if the tag does not match `package.json`.
