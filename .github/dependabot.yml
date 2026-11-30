@@ -1,0 +1,38 @@
+# Monthly, one grouped PR per ecosystem. A release waits 14 days before Dependabot
+# proposes it, and major versions are left to manual bumps.
+
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    commit-message:
+      prefix: deps
+    groups:
+      npm:
+        patterns: ["*"]
+
+  # "/" covers .github/workflows. The composite action lives in .github/actions.
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/*
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    commit-message:
+      prefix: deps
+    groups:
+      github-actions:
+        patterns: ["*"]
