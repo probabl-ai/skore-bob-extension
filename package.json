@@ -1,0 +1,59 @@
+{
+	"name": "skore-bob-setup",
+	"displayName": "Skore Agent",
+	"description": "Get the Skore Agent capabilities combined with the power of Bob.",
+	"version": "1.0.0",
+	"publisher": "probabl",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/probabl-ai/skore-bob-extension"
+	},
+	"icon": "icon.png",
+	"engines": {
+		"vscode": "^1.80.0"
+	},
+	"main": "./extension.js",
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"contributes": {
+		"commands": [
+			{
+				"command": "skoreBobSetup.install",
+				"title": "Skore: Install MCP server and agent in Bob"
+			},
+			{
+				"command": "skoreBobSetup.openChat",
+				"title": "Skore: New Bob chat with Skore Agent"
+			}
+		],
+		"configuration": {
+			"title": "Skore Agent",
+			"properties": {
+				"skoreBobSetup.autoInstall": {
+					"type": "boolean",
+					"default": true,
+					"description": "Install the Skore MCP server and agent automatically on startup."
+				},
+				"skoreBobSetup.mcpUrl": {
+					"type": "string",
+					"default": "",
+					"description": "URL of the Skore MCP server. Asked on first install when empty."
+				},
+				"skoreBobSetup.scope": {
+					"type": "string",
+					"enum": [
+						"global",
+						"workspace"
+					],
+					"default": "global",
+					"description": "global writes to ~/.bob/settings; workspace writes to <workspace>/.bob."
+				}
+			}
+		}
+	},
+	"dependencies": {
+		"yaml": "^2.5.0"
+	}
+}
